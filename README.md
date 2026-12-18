@@ -78,7 +78,8 @@ shipready-context-auditor/
 ---
 
 ## 🎥 Demo Video
-Watch the full end-to-end walkthrough on YouTube: [ShipReady Context Auditor Demo](https://youtu.be)
+Watch the full end-to-end walkthrough on YouTube: [ShipReady Context Auditor Demo](
+https://youtu.be/Ne-7gAg2fhU)
 
 ---
 
