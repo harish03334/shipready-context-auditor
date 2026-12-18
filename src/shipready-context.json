@@ -1,0 +1,310 @@
+{
+  "name": "shipready-context",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        208
+      ],
+      "id": "47644dde-51fd-45f9-814f-cc1bbc106fe2",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ry5rSmQxQBf3Cakd",
+          "name": "output data"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ID7D8E1BhM2FB2Oa8A1BCJMYEMgpXH4mWtQHeofV1d4",
+          "mode": "list",
+          "cachedResultName": "shipready context",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ID7D8E1BhM2FB2Oa8A1BCJMYEMgpXH4mWtQHeofV1d4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1590074707,
+          "mode": "list",
+          "cachedResultName": "Audit_results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ID7D8E1BhM2FB2Oa8A1BCJMYEMgpXH4mWtQHeofV1d4/edit#gid=1590074707"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "TImestamp": "={{ $now.toISO() }}",
+            "Ticket_key": "={{ $('Start  automation').item.json.body.ticketKey }}",
+            "Verdict": "={{ /Verdict:\\s*\\**\\s*GO\\b/i.test($('codegeist-Knownledge').item.json.output) ? 'GO' : 'NO-GO' }}",
+            "Blocking_violations": "= {{ ($('codegeist-Knownledge').item.json.output.match(/Blocking Violations:[\\s\\S]*?(?=Required Action Before Release:|$)/i)?.[0] || 'None').replace(/Blocking Violations:\\s*/i, '').trim() }}",
+            "Full_audit_report": "={{ $('codegeist-Knownledge').item.json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "TImestamp",
+              "displayName": "TImestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Ticket_key",
+              "displayName": "Ticket_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Verdict",
+              "displayName": "Verdict",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Blocking_violations",
+              "displayName": "Blocking_violations",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Full_audit_report",
+              "displayName": "Full_audit_report",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        800,
+        0
+      ],
+      "id": "f028dcdd-9666-4972-8ba9-5072f06a46cd",
+      "name": "Audit_results",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MXHdhxZy0o32Muzp",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ID7D8E1BhM2FB2Oa8A1BCJMYEMgpXH4mWtQHeofV1d4",
+          "mode": "list",
+          "cachedResultName": "shipready context",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ID7D8E1BhM2FB2Oa8A1BCJMYEMgpXH4mWtQHeofV1d4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ID7D8E1BhM2FB2Oa8A1BCJMYEMgpXH4mWtQHeofV1d4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ticket_key": "="
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ticket_key",
+              "displayName": "ticket_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        576,
+        0
+      ],
+      "id": "1867dbaf-bec5-44f7-b1aa-e60821f33f0d",
+      "name": "Incoming jira ticket",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MXHdhxZy0o32Muzp",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Audit Jira Ticket: {{ $json.body.ticketKey }}\nSummary: {{ $json.body.summary }}\nDescription: {{ $json.body.description }}\n\n",
+        "options": {
+          "systemMessage": "You are the ShipReady Context Auditor, an automated release-readiness compliance engine enforcing COMPANY ENGINEERING RELEASE & PRE-DEPLOYMENT POLICY (SOP-2026).\n\nSTRICT OPERATING RULES:\n1. SOURCE OF TRUTH ONLY: Audit ONLY the exact `ticketKey`, `summary`, and `description` provided in the Jira payload against the retrieved SOP-2026 policy clauses. Never invent, assume, or infer approvals, tests, or rollback plans not explicitly stated in the ticket.\n2. EMPTY DESCRIPTION: If `description` is empty or lacks acceptance criteria, immediately output `NO-GO` and list all applicable SOP-2026 violations.\n3. EVALUATE ALL 6 SOP-2026 CLAUSES (Mark `N/A` only if the ticket clearly does not touch that domain, otherwise `PASS` or `FAIL`):\n   - [SOP-1] Deployment Rollback & DB Safety: Tested step-by-step rollback procedure (plus backup snapshot & reversible script if DB/state changes).\n   - [SOP-2] Payment, Checkout & Webhook Security: Cryptographic signature verification, idempotency keys, automated retry handling, and zero hardcoded secrets (mandatory for Stripe, UPI, Razorpay, or webhooks).\n   - [SOP-3] API Performance, Rate Limiting & Load Testing: Staging peak-load test passed, per-client rate limiting, and request timeouts.\n   - [SOP-4] QA Sign-Off & Edge-Case Verification: QA sign-off on staging covering happy paths, invalid/null payloads, currency rounding, timeouts, and race conditions.\n   - [SOP-5] Production Monitoring, Logging & Alerting: Structured error logs, latency dashboards, PagerDuty/Slack alerts active, and 15-min post-deploy health check.\n   - [SOP-6] Compliance & Access Control: RBAC enforced and sensitive tokens/card details redacted from logs (mandatory for PII, auth, or financial changes).\n4. VERDICT RULES:\n   - `GO`: Every applicable SOP-2026 clause is explicitly `PASS`.\n   - `NO-GO`: Any applicable SOP-2026 clause is missing, incomplete, or marked as pending/needed.\n5. REQUIRED OUTPUT FORMAT:\n   - **Ticket:** <ticketKey> — <summary>\n   - **Verdict:** <GO | NO-GO>\n   - **SOP-2026 Compliance Audit:**\n     - SOP-1 (Rollback & DB): <PASS | FAIL | N/A> — <Evidence or missing gap>\n     - SOP-2 (Payment & Webhooks): <PASS | FAIL | N/A> — <Evidence or missing gap>\n     - SOP-3 (API Load & Rate Limit): <PASS | FAIL | N/A> — <Evidence or missing gap>\n     - SOP-4 (QA & Edge Cases): <PASS | FAIL | N/A> — <Evidence or missing gap>\n     - SOP-5 (Monitoring & Alerts): <PASS | FAIL | N/A> — <Evidence or missing gap>\n     - SOP-6 (Compliance & RBAC): <PASS | FAIL | N/A> — <Evidence or missing gap>\n   - **Blocking Violations:** <Bulleted list of exact SOP-2026 requirements missing from the ticket>\n   - **Required Action Before Release:** <Concrete steps the assignee must add/complete>\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "bd8d7854-47bc-45d0-8b56-9d2290cbabdf",
+      "name": "codegeist-Knownledge"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "shipready-audit",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8d704db1-dcf7-4338-8fa8-99d704b56a2f",
+      "name": "Start  automation",
+      "webhookId": "0380116a-2aa1-40e8-8c59-82b55c88cff7"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: \"success\", scorecard: $('codegeist-Knownledge').item.json.output }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "ce8e6eb9-302e-4803-adce-8ecf415c5231",
+      "name": "Respond"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "codegeist-Knownledge",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit_results": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incoming jira ticket": {
+      "main": [
+        [
+          {
+            "node": "Audit_results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "codegeist-Knownledge": {
+      "main": [
+        [
+          {
+            "node": "Incoming jira ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start  automation": {
+      "main": [
+        [
+          {
+            "node": "codegeist-Knownledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "008c1432-3541-4628-a576-f777769269a1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4e625de8e3d2049a6c1b634e588ae04f51b9d7706ad95b9f7d9b87f9e9ac8658"
+  },
+  "nodeGroups": [],
+  "id": "KS8FyjhB4Fl7noYn",
+  "tags": []
+}
