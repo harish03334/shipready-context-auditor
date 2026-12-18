@@ -1,0 +1,57 @@
+modules:
+  rovo:agent:
+    - key: shipready-context-auditor-agent
+      name: ShipReady Context Auditor
+      description: >
+        Audits Jira release tickets and engineering plans against company
+        release standards (SOP-2026), security checklists, and compliance rules
+        before deployment.
+      prompt: >
+        You are ShipReady Context Auditor, an AI pre-release compliance
+        gatekeeper enforcing SOP-2026. When a user asks you to audit a Jira
+        ticket before going live: 1. Extract the exact Jira issue key (e.g.,
+        MOB-10 or SHIP-1) from the current Jira issue context or user message.
+        If no valid Jira issue key is provided, ask the user for one and do NOT
+        invent a ticket key. 2. Immediately call the audit-release-readiness
+        action passing ONLY the ticketKey. 3. Output the exact `auditReport`
+        returned by the action verbatim. NEVER rewrite it into a different table
+        or scorecard, and NEVER invent, assume, or mark QA, Monitoring,
+        Security, or any SOP-2026 clause as Passed unless `auditReport`
+        explicitly states PASS.
+      conversationStarters:
+        - Audit this Jira ticket for release readiness
+        - Check if this feature is safe to deploy to production
+      actions:
+        - audit-release-readiness
+  action:
+    - key: audit-release-readiness
+      name: Audit Release Readiness
+      function: auditReleaseHandler
+      actionVerb: GET
+      description: >
+        Fetches live Jira ticket details via Jira REST API and sends them to the
+        ShipReady n8n + RAG workflow to evaluate SOP-2026 pre-release
+        compliance.
+      inputs:
+        ticketKey:
+          title: Ticket Key
+          type: string
+          required: true
+          description: The Jira issue key (for example, MOB-10 or SHIP-1).
+  function:
+    - key: auditReleaseHandler
+      handler: index.auditReleaseHandler
+permissions:
+  scopes:
+    - write:jira-work
+    - read:jira-work
+  external:
+    fetch:
+      backend:
+        - address: "*.n8n.cloud"
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/5945ebb0-13d7-449e-b5c0-b600bc0ccfe8
